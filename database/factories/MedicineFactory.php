@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Category;
+use App\Models\Medicine;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends Factory<Medicine>
+ */
+class MedicineFactory extends Factory
+{
+    /**
+     * Define the model's default state.
+     *
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'category_uuid' => Category::factory(),
+            'name' => fake()->unique()->words(2, true),
+            'description' => fake()->sentence(),
+        ];
+    }
+}
