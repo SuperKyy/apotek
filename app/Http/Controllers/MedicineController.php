@@ -33,6 +33,18 @@ class MedicineController extends Controller
     }
 
     /**
+     * Display the specified resource.
+     */
+    public function show(Medicine $medicine): Response
+    {
+        $medicine->load('category');
+
+        return Inertia::render('medicines/Show', [
+            'medicine' => $medicine,
+        ]);
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(StoreMedicineRequest $request): RedirectResponse

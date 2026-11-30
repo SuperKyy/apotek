@@ -12,7 +12,8 @@
 </script>
 
 <script lang="ts">
-    import { Form } from '@inertiajs/svelte';
+    import { Form, Link } from '@inertiajs/svelte';
+    import Eye from '@lucide/svelte/icons/eye';
     import Pencil from '@lucide/svelte/icons/pencil';
     import Pill from '@lucide/svelte/icons/pill';
     import Plus from '@lucide/svelte/icons/plus';
@@ -33,6 +34,8 @@
     } from '@/components/ui/dialog';
     import { Input } from '@/components/ui/input';
     import { Label } from '@/components/ui/label';
+    import { toUrl } from '@/lib/utils';
+    import { show as medicinesShow } from '@/routes/medicines';
     import type { Category, Medicine } from '@/types';
 
     let {
@@ -143,12 +146,15 @@
                         {#each filteredMedicines as medicine (medicine.uuid)}
                             <tr class="hover:bg-muted/30 transition-colors">
                                 <td class="px-4 py-3.5 font-medium text-foreground sm:px-6">
-                                    <div class="flex items-center gap-2.5">
+                                    <Link
+                                        href={toUrl(medicinesShow(medicine.uuid))}
+                                        class="flex items-center gap-2.5 hover:underline"
+                                    >
                                         <div class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                                             <Pill class="size-4" />
                                         </div>
                                         <span>{medicine.name}</span>
-                                    </div>
+                                    </Link>
                                 </td>
                                 <td class="px-4 py-3.5 sm:px-6">
                                     <Badge variant="outline" class="font-normal">
@@ -165,6 +171,17 @@
                                 </td>
                                 <td class="px-4 py-3.5 text-right sm:px-6">
                                     <div class="flex items-center justify-end gap-2">
+                                        <Link href={toUrl(medicinesShow(medicine.uuid))}>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                class="size-8 p-0"
+                                                title="Detail Obat"
+                                            >
+                                                <Eye class="size-4" />
+                                                <span class="sr-only">Detail</span>
+                                            </Button>
+                                        </Link>
                                         <Button
                                             variant="ghost"
                                             size="sm"

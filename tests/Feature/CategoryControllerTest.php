@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Category;
+use App\Models\Medicine;
 use App\Models\User;
 
 test('guest cannot access categories index', function () {
@@ -66,4 +67,24 @@ test('authenticated user can delete a category', function () {
     $this->assertDatabaseMissing('categories', [
         'uuid' => $category->uuid,
     ]);
+});
+
+test('authenticated user can view category detail', function () {
+    $user = User::factory()->create();
+    $category = Category::factory()->create([
+        'name' => 'Antibiotik Detail',
+    ]);
+    Medicine::factory()->count(2)->create([
+        'category_uuid' => $category->uuid,
+    ]);
+
+    $response = $this->actingAs($user)->get(route('categories.show', $category));
+
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->component('categories/Show')
+        ->where('category.uuid', $category->uuid)
+        ->where('category.name', 'Antibiotik Detail')
+        ->has('category.medicines', 2)
+    );
 });

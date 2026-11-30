@@ -74,3 +74,24 @@ test('authenticated user can delete a medicine', function () {
         'uuid' => $medicine->uuid,
     ]);
 });
+
+test('authenticated user can view medicine detail', function () {
+    $user = User::factory()->create();
+    $category = Category::factory()->create([
+        'name' => 'Analgesik',
+    ]);
+    $medicine = Medicine::factory()->create([
+        'category_uuid' => $category->uuid,
+        'name' => 'Paracetamol Detail',
+    ]);
+
+    $response = $this->actingAs($user)->get(route('medicines.show', $medicine));
+
+    $response->assertOk();
+    $response->assertInertia(fn ($page) => $page
+        ->component('medicines/Show')
+        ->where('medicine.uuid', $medicine->uuid)
+        ->where('medicine.name', 'Paracetamol Detail')
+        ->where('medicine.category.uuid', $category->uuid)
+    );
+});

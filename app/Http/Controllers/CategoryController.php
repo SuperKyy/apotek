@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -23,6 +24,22 @@ class CategoryController extends Controller
 
         return Inertia::render('categories/Index', [
             'categories' => $categories,
+        ]);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Category $category): Response
+    {
+        $category->loadCount('medicines')->load([
+            'medicines' => function (HasMany $query): void {
+                $query->latest();
+            },
+        ]);
+
+        return Inertia::render('categories/Show', [
+            'category' => $category,
         ]);
     }
 

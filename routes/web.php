@@ -9,8 +9,8 @@ Route::inertia('/', 'Welcome')->name('home');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
 
-    Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
-    Route::resource('medicines', MedicineController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('categories', CategoryController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
+    Route::resource('medicines', MedicineController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
 });
 
 require __DIR__.'/settings.php';

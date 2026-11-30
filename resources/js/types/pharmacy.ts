@@ -5,6 +5,7 @@ export interface Category {
     created_at: string;
     updated_at: string;
     medicines_count?: number;
+    medicines?: Medicine[];
 }
 
 export interface Medicine {

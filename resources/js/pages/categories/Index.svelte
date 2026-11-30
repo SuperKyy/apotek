@@ -12,7 +12,8 @@
 </script>
 
 <script lang="ts">
-    import { Form } from '@inertiajs/svelte';
+    import { Form, Link } from '@inertiajs/svelte';
+    import Eye from '@lucide/svelte/icons/eye';
     import Folders from '@lucide/svelte/icons/folders';
     import Pencil from '@lucide/svelte/icons/pencil';
     import Plus from '@lucide/svelte/icons/plus';
@@ -33,6 +34,8 @@
     } from '@/components/ui/dialog';
     import { Input } from '@/components/ui/input';
     import { Label } from '@/components/ui/label';
+    import { toUrl } from '@/lib/utils';
+    import { show as categoriesShow } from '@/routes/categories';
     import type { Category } from '@/types';
 
     let {
@@ -125,12 +128,15 @@
                         {#each filteredCategories as category (category.uuid)}
                             <tr class="hover:bg-muted/30 transition-colors">
                                 <td class="px-4 py-3.5 font-medium text-foreground sm:px-6">
-                                    <div class="flex items-center gap-2.5">
+                                    <Link
+                                        href={toUrl(categoriesShow(category.uuid))}
+                                        class="flex items-center gap-2.5 hover:underline"
+                                    >
                                         <div class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                             <Folders class="size-4" />
                                         </div>
                                         <span>{category.name}</span>
-                                    </div>
+                                    </Link>
                                 </td>
                                 <td class="max-w-xs truncate px-4 py-3.5 text-muted-foreground sm:px-6">
                                     {category.description || '-'}
@@ -147,6 +153,17 @@
                                 </td>
                                 <td class="px-4 py-3.5 text-right sm:px-6">
                                     <div class="flex items-center justify-end gap-2">
+                                        <Link href={toUrl(categoriesShow(category.uuid))}>
+                                            <Button
+                                                variant="ghost"
+                                                size="sm"
+                                                class="size-8 p-0"
+                                                title="Detail Kategori"
+                                            >
+                                                <Eye class="size-4" />
+                                                <span class="sr-only">Detail</span>
+                                            </Button>
+                                        </Link>
                                         <Button
                                             variant="ghost"
                                             size="sm"
